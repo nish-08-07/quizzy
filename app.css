@@ -1,0 +1,84 @@
+/* app.css - global styles */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(90deg, #4c51bf 0%, #7b2ff7 50%, #f107a3 100%);
+  margin: 0;
+  padding: 0;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.container {
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(123, 47, 247, 0.25);
+  max-width: 480px;
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+button {
+  background-color: #7b2ff7;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:disabled {
+  background-color: #c3a7ff;
+  cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+  background-color: #5f23d6;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #7b2ff7;
+  box-shadow: 0 0 6px #a27bff;
+}
+.choice-container {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.3s ease;
+}
+
+.choice-text:hover {
+  color: #fff;
+  background-color: #7c3aed; /* nice purple hover */
+}
+
+.correct {
+  background-color: #10b981 !important; /* green */
+  color: white;
+}
+
+.incorrect {
+  background-color: #ef4444 !important; /* red */
+  color: white;
+}
+.hidden {
+  display: none !important;
+}

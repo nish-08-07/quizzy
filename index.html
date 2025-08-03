@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quizzify - Start Quiz</title>
+
+  <link rel="stylesheet" href="app.css" />
+  <link rel="icon" type="image/jpg" href="./assets/logo.jpg" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 style="color:#7b2ff7; font-weight:700; font-size:2.5rem;">Welcome to Quizzify!</h1>
+    <p style="margin:1rem 0; color:#555; font-size:1.25rem;">Please enter your name to start the quiz.</p>
+    
+    <input type="text" id="username" placeholder="Your Name" autocomplete="off" />
+    <button id="startBtn" disabled>Start Quiz</button>
+  </div>
+
+  <script>
+    const usernameInput = document.getElementById('username');
+    const startBtn = document.getElementById('startBtn');
+
+    usernameInput.addEventListener('input', () => {
+      startBtn.disabled = !usernameInput.value.trim();
+    });
+
+    startBtn.addEventListener('click', () => {
+      const name = usernameInput.value.trim();
+      if (name) {
+        localStorage.setItem('quizUser', name);
+        window.location.href = 'game.html';
+      } else {
+        alert('Please enter your name.');
+      }
+    });
+  </script>
+
+</body>
+</html>

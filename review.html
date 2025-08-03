@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Review Answers</title>
+  <link rel="stylesheet" href="app.css" />
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Review Your Answers</h1>
+    <div id="reviewContainer"></div>
+    <button class="btn" onclick="window.location='end.html'">Finish</button>
+  </div>
+
+  <script>
+    const reviewData = JSON.parse(localStorage.getItem("reviewAnswers"));
+    const container = document.getElementById("reviewContainer");
+
+    reviewData.forEach((item, index) => {
+      const block = document.createElement("div");
+      block.innerHTML = `
+        <h3>Q${index + 1}: ${item.question}</h3>
+        ${item.choices
+          .map((choice, i) => {
+            const number = i + 1;
+            const isCorrect = number === item.correct;
+            const isSelected = number === item.selected;
+            let classes = "choice-container";
+            if (isCorrect) classes += " selected correct";
+            else if (isSelected) classes += " selected incorrect";
+            return `
+              <div class="${classes}">
+                <p class="choice-prefix">${String.fromCharCode(65 + i)}</p>
+                <p class="choice-text">${choice}</p>
+              </div>`;
+          })
+          .join("")}
+        <hr />
+      `;
+      container.appendChild(block);
+    });
+  </script>
+</body>
+</html>

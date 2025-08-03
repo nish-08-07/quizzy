@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quizzify - High Scores</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="icon" type="image/jpg" href="./assets/logo.jpg" />
+
+  <style>
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: scale(0.95);}
+      100% {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-indigo-600 via-purple-700 to-pink-600 min-h-screen flex items-center justify-center font-sans px-4">
+
+  <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl p-10 text-center space-y-8 animate-fade-in">
+
+    <h1 class="text-4xl font-extrabold text-purple-700">🏆 High Scores</h1>
+
+    <ul id="highScoresList" class="text-gray-800 text-xl space-y-3 max-h-96 overflow-y-auto scrollbar-thin scrollbar-thumb-purple-500 scrollbar-track-gray-300"></ul>
+
+    <a href="./" class="inline-block bg-gray-300 hover:bg-gray-400 text-gray-900 px-6 py-3 rounded-lg font-semibold transition">Go Home</a>
+
+  </div>
+
+  <script>
+    const highScoresList = document.getElementById('highScoresList');
+    const highScores = JSON.parse(localStorage.getItem('highScores')) || [];
+
+    if(highScores.length === 0){
+      highScoresList.innerHTML = '<li class="text-gray-500">No high scores yet. Play the quiz to add your score!</li>';
+    } else {
+      highScoresList.innerHTML = highScores
+        .map((score, index) => {
+          return `
+            <li class="flex justify-between border border-purple-200 rounded-lg px-4 py-3 shadow-sm hover:shadow-md transition cursor-default">
+              <span class="font-semibold">${index + 1}. ${escapeHtml(score.name)}</span>
+              <span class="font-bold text-purple-600">${score.score}</span>
+            </li>
+          `;
+        })
+        .join('');
+    }
+
+    // Escape HTML to avoid XSS
+    function escapeHtml(text) {
+      return text.replace(/[&<>"']/g, function(m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[m];
+      });
+    }
+  </script>
+</body>
+</html>

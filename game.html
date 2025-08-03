@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quizzify - Play</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="icon" type="image/jpg" href="./assets/play.jpg" />
+  
+  <style>
+    /* Extra custom styles */
+    .choice-container:hover {
+      cursor: pointer;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(86, 165, 235, 0.4);
+      transition: all 0.3s ease;
+    }
+    .correct {
+      background-color: #34d399 !important; /* green-400 */
+      color: white !important;
+      font-weight: 700;
+    }
+    .incorrect {
+      background-color: #f87171 !important; /* red-400 */
+      color: white !important;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-r from-indigo-600 via-purple-700 to-pink-600 min-h-screen flex flex-col items-center justify-center font-sans px-4">
+
+  <div class="max-w-3xl w-full bg-white rounded-3xl shadow-2xl p-8 space-y-6 animate-fade-in">
+
+    <div id="hud" class="flex justify-between items-center mb-4">
+      <div class="text-gray-700 font-semibold text-lg tracking-wide" id="progressText">Question 0/20</div>
+      <div class="flex items-center space-x-4">
+        <div class="text-gray-700 font-semibold text-lg tracking-wide">Score:</div>
+        <div id="score" class="text-purple-600 font-extrabold text-xl">0</div>
+      </div>
+    </div>
+
+    <div id="progressBar" class="w-full h-4 rounded-full bg-gray-200 overflow-hidden mb-8 shadow-inner">
+      <div id="progressBarFull" class="h-full bg-purple-600 w-0 transition-all duration-500 ease-out"></div>
+    </div>
+
+    <h2 id="question" class="text-2xl font-semibold text-gray-800 leading-relaxed min-h-[100px]"></h2>
+
+    <div id="choices" class="space-y-4">
+      <div class="choice-container flex items-center border border-purple-300 rounded-xl p-4 shadow-sm">
+        <span class="choice-prefix font-bold text-purple-600 mr-4 text-xl">A</span>
+        <p class="choice-text text-gray-700 text-lg" data-number="1"></p>
+      </div>
+      <div class="choice-container flex items-center border border-purple-300 rounded-xl p-4 shadow-sm">
+        <span class="choice-prefix font-bold text-purple-600 mr-4 text-xl">B</span>
+        <p class="choice-text text-gray-700 text-lg" data-number="2"></p>
+      </div>
+      <div class="choice-container flex items-center border border-purple-300 rounded-xl p-4 shadow-sm">
+        <span class="choice-prefix font-bold text-purple-600 mr-4 text-xl">C</span>
+        <p class="choice-text text-gray-700 text-lg" data-number="3"></p>
+      </div>
+      <div class="choice-container flex items-center border border-purple-300 rounded-xl p-4 shadow-sm">
+        <span class="choice-prefix font-bold text-purple-600 mr-4 text-xl">D</span>
+        <p class="choice-text text-gray-700 text-lg" data-number="4"></p>
+      </div>
+    </div>
+
+    
+
+    <div id="timer" class="text-center text-gray-600 text-lg font-medium mt-6">Time left: 15s</div>
+  </div>
+
+  <script src="./game.js"></script>
+
+  <style>
+    @keyframes fadeIn {
+      0% {opacity: 0; transform: scale(0.95);}
+      100% {opacity: 1; transform: scale(1);}
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+  </style>
+</body>
+</html>
